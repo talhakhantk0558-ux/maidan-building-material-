@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maidan Building Material — Kaladag</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --card: #131a29;
+    --card2: #0c111c;
+    --line: #243047;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --amber: #f59e0b;
+    --green: #10b981;
+    --blue: #38bdf8;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 12px; padding-bottom: 42px; }
+
+  .hero {
+    background: linear-gradient(135deg, #171f33, #271b0c);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 16px; padding: 16px; margin-bottom: 12px;
+  }
+  .badge {
+    display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 15px; padding: 14px; margin-bottom: 12px;
+  }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mat-card {
+    background: var(--card2); border: 1px solid #233047;
+    border-radius: 12px; padding: 12px; margin-top: 8px;
+  }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-stock {
+    font-size: 11px; font-weight: 800; color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 3px 8px; border-radius: 7px;
+  }
+  label { display: block; font-size: 11px; color: var(--muted); margin: 8px 0 4px; font-weight: 700; }
+  input, select, textarea {
+    width: 100%; background: var(--card2); color: var(--text);
+    border: 1px solid #2b3a54; border-radius: 10px; padding: 9px 10px; font-size: 13px;
+  }
+  button {
+    border: none; border-radius: 10px; padding: 11px; font-size: 13px;
+    font-weight: 800; color: #fff; cursor: pointer; width: 100%;
+  }
+  button:active { transform: scale(0.98); }
+  .btn-add { background: #1e293b; border: 1px solid #38bdf8; color: #7dd3fc; padding: 7px 10px; font-size: 12px; width: auto; }
+  .btn-wa { background: linear-gradient(135deg, #10b981, #059669); margin-top: 10px; font-size: 14px; }
+  .btn-sub { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; }
+
+  .cart-item {
+    background: var(--card2); border: 1px solid #26354d;
+    border-radius: 10px; padding: 9px 11px; margin-top: 7px; font-size: 12.5px;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="badge">KALADAG • CONSTRUCTION SUPPLIES</span>
+  <h1 style="margin:8px 0 4px; font-size:20px;">Maidan Building Material</h1>
+  <div style="font-size:12px; color:#fde68a; font-weight:700;">Location: Kaladag • WhatsApp Order: <span class="mono">03093009966</span></div>
+  <p style="margin:6px 0 0; font-size:12.5px; color:#cbd5e1; line-height:1.5;">
+    Cement, Jack, Sariya (Steel), Pathar (Crush/Aggregate) aur mukammal building ka saman dastiyab.
+  </p>
+</div>
+
+<div class="card">
+  <div style="font-size:14px; font-weight:900; color:#fbbf24;">Available Building Material</div>
+
+  <div class="mat-card">
+    <div class="row">
+      <strong>1. Cement (Bags / Bulk)</strong>
+      <span class="pill-stock">IN STOCK</span>
+    </div>
+    <div style="font-size:12px; color:#94a3b8; margin:4px 0 8px;">Foundation, slab, plaster aur masonry ke liye fresh bags.</div>
+    <div class="row">
+      <input type="number" id="q-Cement" class="mono" value="50" min="1" style="width:95px; padding:6px 8px;" />
+      <select id="u-Cement" style="width:110px; padding:6px 8px;">
+        <option value="Bags">Bags</option>
+        <option value="Truck / Load">Truck / Load</option>
+      </select>
+      <button class="btn-add" onclick="addItem('Cement', 'q-Cement', 'u-Cement')">+ Add to Order</button>
+    </div>
+  </div>
+
+  <div class="mat-card">
+    <div class="row">
+      <strong>2. Jack (Shuttering / Support Jacks)</strong>
+      <span class="pill-stock">IN STOCK</span>
+    </div>
+    <div style="font-size:12px; color:#94a3b8; margin:4px 0 8px;">Chhat / slab shuttering aur strong construction support ke liye.</div>
+    <div class="row">
+      <input type="number" id="q-Jack" class="mono" value="25" min="1" style="width:95px; padding:6px 8px;" />
+      <select id="u-Jack" style="width:110px; padding:6px 8px;">
+        <option value="Pieces">Pieces</option>
+        <option value="Sets">Sets</option>
+      </select>
+      <button class="btn-add" onclick="addItem('Jack', 'q-Jack', 'u-Jack')">+ Add to Order</button>
+    </div>
+  </div>
+
+  <div class="mat-card">
+    <div class="row">
+      <strong>3. Sariya (Steel Bars)</strong>
+      <span class="pill-stock">IN STOCK</span>
+    </div>
+    <div style="font-size:12px; color:#94a3b8; margin:4px 0 8px;">RCC beams, columns, pillars aur slab ke liye mazboot sariya.</div>
+    <div class="row">
+      <input type="number" id="q-Sariya" class="mono" value="500" min="1" style="width:95px; padding:6px 8px;" />
+      <select id="u-Sariya" style="width:110px; padding:6px 8px;">
+        <option value="kg">kg</option>
+        <option value="Tons">Tons</option>
+        <option value="Bars">Bars</option>
+      </select>
+      <button class="btn-add" onclick="addItem('Sariya', 'q-Sariya', 'u-Sariya')">+ Add to Order</button>
+    </div>
+  </div>
+
+  <div class="mat-card">
+    <div class="row">
+      <strong>4. Pathar (Crush / Bajri / Stone Aggregate)</strong>
+      <span class="pill-stock">IN STOCK</span>
+    </div>
+    <div style="font-size:12px; color:#94a3b8; margin:4px 0 8px;">Concrete, road/driveway aur foundation ke liye saaf pathar/crush.</div>
+    <div class="row">
+      <input type="number" id="q-Pathar" class="mono" value="1" min="1" style="width:95px; padding:6px 8px;" />
+      <select id="u-Pathar" style="width:110px; padding:6px 8px;">
+        <option value="Dumper">Dumper</option>
+        <option value="Tractor Trolley">Tractor Trolley</option>
+        <option value="Cubic Feet (CFT)">Cubic Feet (CFT)</option>
+      </select>
+      <button class="btn-add" onclick="addItem('Pathar', 'q-Pathar', 'u-Pathar')">+ Add to Order</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <div style="font-size:14px; font-weight:900; color:#38bdf8;">Order List & Delivery Details</div>
+    <button class="btn-sub" style="width:auto; padding:5px 10px; font-size:11px;" onclick="clearOrder()">Clear List</button>
+  </div>
+
+  <div id="orderItemsBox">
+    <div style="font-size:12px; color:#94a3b8; margin-top:8px;">Upar se saman add karein ya neeche apni requirement likhein.</div>
+  </div>
+
+  <div class="g2" style="margin-top:8px;">
+    <div>
+      <label>Customer Name</label>
+      <input type="text" id="custName" placeholder="Aapka naam" />
+    </div>
+    <div>
+      <label>Customer Phone</label>
+      <input type="text" id="custPhone" class="mono" placeholder="03XXXXXXXXX" />
+    </div>
+  </div>
+
+  <label>Delivery Address (Kaladag / Nearby Area)</label>
+  <input type="text" id="custAddr" placeholder="Ghar / plot / site ka pata likhein" />
+
+  <label>Extra Construction Items / Notes (Optional)</label>
+  <textarea id="custNotes" rows="2" placeholder="Agar koi aur building material chahiye to yahan likhein..."></textarea>
+
+  <button class="btn-wa" onclick="sendOrderToWhatsApp()">Send Order on WhatsApp (03093009966)</button>
+</div>
+
+<script>
+  const orderList = [];
+
+  function addItem(name, qtyId, unitId) {
+    const qty = Number(document.getElementById(qtyId).value);
+    const unit = document.getElementById(unitId).value;
+    if (!qty || qty <= 0) return alert("Valid quantity likhein.");
+
+    const existing = orderList.find(x => x.name === name && x.unit === unit);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      orderList.push({ name, qty, unit });
+    }
+    renderOrderList();
+  }
+
+  function removeItem(idx) {
+    orderList.splice(idx, 1);
+    renderOrderList();
+  }
+
+  function clearOrder() {
+    orderList.length = 0;
+    renderOrderList();
+  }
+
+  function renderOrderList() {
+    const box = document.getElementById("orderItemsBox");
+    if (!orderList.length) {
+      box.innerHTML = `<div style="font-size:12px; color:#94a3b8; margin-top:8px;">Upar se saman add karein ya neeche apni requirement likhein.</div>`;
+      return;
+    }
+    box.innerHTML = orderList.map((it, i) => `
+      <div class="cart-item">
+        <div class="row">
+          <div><strong>${it.name}</strong> — <span class="mono" style="color:#fcd34d;">${it.qty} ${it.unit}</span></div>
+          <button class="btn-sub" style="width:auto; padding:4px 8px; font-size:11px; color:#fca5a5;" onclick="removeItem(${i})">Remove</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function sendOrderToWhatsApp() {
+    const name = document.getElementById("custName").value.trim() || "Customer";
+    const phone = document.getElementById("custPhone").value.trim() || "Not Provided";
+    const addr = document.getElementById("custAddr").value.trim() || "Kaladag";
+    const notes = document.getElementById("custNotes").value.trim();
+
+    if (!orderList.length && !notes) {
+      return alert("Kam az kam aik item add karein ya apni requirement likhein.");
+    }
+
+    const lines = [
+      "Salam Maidan Building Material (Kaladag)!",
+      "Mujhe construction material ka order dena hai:",
+      ""
+    ];
+
+    if (orderList.length) {
+      lines.push("*Selected Items:*");
+      orderList.forEach(it => lines.push(`• ${it.name}: ${it.qty} ${it.unit}`));
+      lines.push("");
+    }
+
+    if (notes) {
+      lines.push(`*Extra Notes:* ${notes}`);
+      lines.push("");
+    }
+
+    lines.push(`*Customer:* ${name}`);
+    lines.push(`*Phone:* ${phone}`);
+    lines.push(`*Delivery Location:* ${addr}`);
+
+    const url = "https://wa.me/923093009966?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank");
+  }
+</script>
+</body>
+</html>
